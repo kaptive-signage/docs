@@ -1,0 +1,116 @@
+---
+title: Technical specifications
+description: Hosting, data security and hardware specifications of the Kaptive Manager and the Kaptive Player.
+---
+
+{/*
+  DRAFT: items to confirm before publishing are marked with TODO comments.
+  Comments do not render on the page.
+*/}
+
+This page collects the technical facts IT, security and procurement teams usually ask for when they assess Kaptive. It covers where your data lives and how it is protected in the Kaptive Manager, and the hardware and security features of the Kaptive Player.
+
+If you need information that is not listed here, for example for a data protection impact assessment, [contact us](mailto:info@kaptive.ch).
+
+## Kaptive Manager
+
+The Kaptive Manager is the web application at [https://kaptive.app](https://kaptive.app). It stores your account, workspaces, projects, schedules, alerts and uploaded content, and it manages your players.
+
+### Hosting and data location
+
+- Kaptive is hosted by Infomaniak, an independent Swiss hosting provider based in Geneva.
+- All data is stored and processed in Switzerland. This includes accounts, workspaces, projects, uploaded media and player data.
+- The Kaptive Manager runs as a redundant deployment on several servers, designed so that another server takes over if one fails.
+- The database is replicated, so your data exists on more than one server at all times.
+
+### Certifications of our hosting provider
+
+The following certifications are held by Infomaniak, the hosting provider of Kaptive. They are not certifications of Kaptive itself.
+
+- ISO 27001: information security management
+- ISO 9001: quality management
+- ISO 14001: environmental management
+- ISO 50001: energy management
+
+Infomaniak publishes the details and certificates on its [certifications page](https://www.infomaniak.com/en/certifications).
+
+### Backups
+
+- Backups are stored with Infomaniak Swiss Backup, in Switzerland.
+- According to Infomaniak, Swiss Backup keeps every backup on at least three storage media in two separate data centres.
+
+### Data protection
+
+- Your data is stored in Switzerland and stays under Swiss jurisdiction.
+- Kaptive does not sell your data.
+- On request, Kaptive concludes a separate data processing agreement (DPA) under Swiss data protection law and, where applicable, the EU GDPR.
+- The list of subprocessors and processing locations is available on request.
+- If a security incident affects your data, Kaptive informs you as quickly as possible, where possible within 72 hours.
+
+The contractual terms are set out in the [licence conditions](https://kaptive.ch/licence). Read how we handle personal data on our website in our [privacy policy](https://kaptive.ch/page/privacy-policy).
+
+### Encryption
+
+- All connections to the Kaptive Manager use HTTPS with TLS 1.2 or 1.3. Older protocol versions are rejected, and plain HTTP requests are redirected to HTTPS.
+- HTTP Strict Transport Security (HSTS) forces browsers to always use an encrypted connection.
+- All communication between the Kaptive Manager and your players is encrypted.
+- The Kaptive Player uses full disk encryption. See [Kaptive Player](#kaptive-player) below.
+
+### Access control
+
+- Every account requires a verified email address. You can sign in with a password, a passkey, Google or GitHub.
+- Projects, schedules and players belong to a workspace. Members of one workspace have no access to another workspace.
+- Each member has a role per workspace: editor, manager or admin. Only admins can manage alerts and workspace members. See [Roles](/guides/general/roles/).
+- Every workspace has an audit log that records all access and changes.
+- Kaptive administrators have real-time access to workspaces to handle support requests. Kaptive administrators are members of the Kaptive team, not the admin role of your workspace.
+
+## Kaptive Player
+
+The Kaptive Player is a dedicated device running Kaptive OS. It is built on the Raspberry Pi Compute Module 5 Development Kit and connects to any screen, projector or LED wall with an HDMI input.
+
+### At a glance
+
+- The player stores up to 12 GB of content locally and keeps playing it when the internet connection drops.
+- One HDMI output connects the player to your screen.
+- The full disk is encrypted, including cached content and configuration.
+- Kaptive OS updates are installed over the internet, with no on-site visit. Every update is signed, so the player only installs software released by Kaptive.
+- All communication between the player and the Kaptive Manager is encrypted.
+- You can control the screen and check the player status from the Kaptive Manager.
+- When you open the player overview in the Kaptive Manager, the player automatically takes a screenshot of what it is showing. No screenshots are taken while someone shares a screen to the player with AirPlay or Miracast.
+- The player runs in kiosk mode and only shows your Kaptive content, which makes it suitable for public spaces.
+- Every player comes with a 2-year warranty on technical defects.
+
+### Hardware
+
+| Component | Specification |
+|---|---|
+| Base hardware | Raspberry Pi Compute Module 5 Development Kit |
+| Processor | Broadcom BCM2712, quad-core 64-bit Arm Cortex-A76 at 2.4 GHz |
+| Video decoding | 4Kp60 HEVC |
+| Memory | 4 GB LPDDR4X-4267 SDRAM with ECC |
+| Storage | At least 32 GB eMMC flash, of which 12 GB is reserved for the offline cache |
+| Display output | 1 × HDMI 2.0 (HDMI 0), up to 4K at 60 Hz |
+| Ethernet | Gigabit Ethernet (RJ45) |
+| Wi-Fi | Dual-band 2.4 GHz and 5 GHz, IEEE 802.11 b/g/n/ac, with external antenna |
+| USB | 2 × USB 3 Type-A, for USB content, touch screens, keyboards and mice |
+| Power | USB-C, 5 V. Raspberry Pi 27 W USB-C power supply included |
+| Cooling | Active cooling with fan |
+| Case | Sheet metal, 170 × 94 × 28 mm |
+
+The CM5 IO board has two HDMI ports. Connect your screen to HDMI 0. The second port is not used by Kaptive OS.
+
+Use Ethernet rather than Wi-Fi for the best reliability.
+
+### Long-term availability
+
+Raspberry Pi states that the Compute Module 5, its IO board and the Development Kit remain in production until at least January 2036. You can replace or extend your fleet of players with identical hardware for years.
+
+### Warranty
+
+Every Kaptive Player comes with a 2-year warranty on technical defects. If your player stops working, [contact us](mailto:info@kaptive.ch).
+
+{/*
+  TODO: confirm warranty terms: does it start at delivery date, is it
+  repair or replacement, and what is excluded (e.g. physical damage,
+  opened case)?
+*/}

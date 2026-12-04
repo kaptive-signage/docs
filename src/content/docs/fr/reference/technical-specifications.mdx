@@ -1,0 +1,113 @@
+---
+title: Spécifications techniques
+description: Hébergement, sécurité des données et spécifications matérielles du Kaptive Manager et du Kaptive Player.
+---
+
+{/*
+  DRAFT: keep in sync with the English page (src/content/docs/reference/technical-specifications.mdx).
+*/}
+
+Cette page rassemble les informations techniques que les équipes informatiques, sécurité et achats demandent habituellement lorsqu'elles évaluent Kaptive. Elle indique où se trouvent vos données et comment elles sont protégées dans le Kaptive Manager, ainsi que les caractéristiques matérielles et de sécurité du Kaptive Player.
+
+Si vous avez besoin d'informations qui ne figurent pas sur cette page, par exemple pour une analyse d'impact relative à la protection des données, [contactez-nous](mailto:info@kaptive.ch).
+
+## Kaptive Manager
+
+Le Kaptive Manager est l'application web accessible sur [https://kaptive.app](https://kaptive.app). Il stocke votre compte, vos workspaces, vos projets, vos planifications, vos alertes et vos contenus importés, et il gère vos players.
+
+### Hébergement et localisation des données
+
+- Kaptive est hébergé par Infomaniak, un hébergeur suisse indépendant basé à Genève.
+- Toutes les données sont stockées et traitées en Suisse. Cela comprend les comptes, les workspaces, les projets, les médias importés et les données des players.
+- Le Kaptive Manager fonctionne en déploiement redondant sur plusieurs serveurs, conçu pour qu'un autre serveur prenne le relais si l'un d'eux tombe en panne.
+- La base de données est répliquée, de sorte que vos données se trouvent en permanence sur plusieurs serveurs.
+
+### Certifications de notre hébergeur
+
+Les certifications suivantes sont détenues par Infomaniak, l'hébergeur de Kaptive. Il ne s'agit pas de certifications de Kaptive.
+
+- ISO 27001 : management de la sécurité de l'information
+- ISO 9001 : management de la qualité
+- ISO 14001 : management environnemental
+- ISO 50001 : management de l'énergie
+
+Infomaniak publie les détails et les certificats sur sa [page des certifications](https://www.infomaniak.com/fr/certifications).
+
+### Sauvegardes
+
+- Les sauvegardes sont stockées chez Infomaniak Swiss Backup, en Suisse.
+- Selon Infomaniak, Swiss Backup conserve chaque sauvegarde sur au moins trois supports de stockage, répartis dans deux centres de données distincts.
+
+### Protection des données
+
+- Vos données sont stockées en Suisse et restent sous juridiction suisse.
+- Kaptive ne vend pas vos données.
+- Sur demande, Kaptive conclut un accord de traitement des données (DPA) séparé, conforme au droit suisse de la protection des données et, le cas échéant, au RGPD de l'UE.
+- La liste des sous-traitants et des lieux de traitement est disponible sur demande.
+- Si un incident de sécurité affecte vos données, Kaptive vous en informe dans les meilleurs délais, si possible dans les 72 heures.
+
+Les conditions contractuelles figurent dans les [conditions de licence](https://kaptive.ch/licence). Notre [politique de confidentialité](https://kaptive.ch/page/privacy-policy) explique comment nous traitons les données personnelles sur notre site web.
+
+### Chiffrement
+
+- Toutes les connexions au Kaptive Manager utilisent HTTPS avec TLS 1.2 ou 1.3. Les versions plus anciennes du protocole sont refusées et les requêtes HTTP non chiffrées sont redirigées vers HTTPS.
+- HTTP Strict Transport Security (HSTS) oblige les navigateurs à toujours utiliser une connexion chiffrée.
+- Toutes les communications entre le Kaptive Manager et vos players sont chiffrées.
+- Le Kaptive Player utilise le chiffrement intégral du disque. Voir [Kaptive Player](#kaptive-player) ci-dessous.
+
+### Contrôle d'accès
+
+- Chaque compte nécessite une adresse e-mail vérifiée. Vous pouvez vous connecter avec un mot de passe, une clé d'accès (passkey), Google ou GitHub.
+- Les projets, les planifications et les players appartiennent à un workspace. Les membres d'un workspace n'ont pas accès aux autres workspaces.
+- Chaque membre dispose d'un rôle par workspace : editor, manager ou admin. Seuls les admins peuvent gérer les alertes et les membres du workspace. Voir [Rôles](/fr/guides/general/roles/).
+- Chaque workspace dispose d'un journal d'audit qui enregistre tous les accès et toutes les modifications.
+- Les administrateurs Kaptive ont accès en temps réel aux workspaces afin de traiter les demandes de support. Les administrateurs Kaptive sont des membres de l'équipe Kaptive, et non le rôle admin de votre workspace.
+
+## Kaptive Player
+
+Le Kaptive Player est un appareil dédié qui fonctionne sous Kaptive OS. Il repose sur le Raspberry Pi Compute Module 5 Development Kit et se connecte à tout écran, vidéoprojecteur ou mur LED doté d'une entrée HDMI.
+
+### En bref
+
+- Le player stocke jusqu'à 12 Go de contenu en local et continue de le diffuser lorsque la connexion internet est interrompue.
+- Une sortie HDMI relie le player à votre écran.
+- L'intégralité du disque est chiffrée, y compris le contenu en cache et la configuration.
+- Les mises à jour de Kaptive OS sont installées via internet, sans intervention sur place. Chaque mise à jour est signée, de sorte que le player n'installe que des logiciels publiés par Kaptive.
+- Toutes les communications entre le player et le Kaptive Manager sont chiffrées.
+- Vous pouvez contrôler l'écran et consulter l'état du player depuis le Kaptive Manager.
+- Lorsque vous ouvrez la vue d'ensemble du player dans le Kaptive Manager, le player prend automatiquement une capture d'écran de ce qu'il affiche. Aucune capture d'écran n'est prise pendant qu'une personne partage un écran sur le player via AirPlay ou Miracast.
+- Le player fonctionne en mode kiosque et n'affiche que votre contenu Kaptive, ce qui le rend adapté aux espaces publics.
+- Chaque player bénéficie d'une garantie de 2 ans sur les défauts techniques.
+
+### Matériel
+
+| Composant | Spécification |
+|---|---|
+| Matériel de base | Raspberry Pi Compute Module 5 Development Kit |
+| Processeur | Broadcom BCM2712, quadricœur 64 bits Arm Cortex-A76 à 2,4 GHz |
+| Décodage vidéo | HEVC 4Kp60 |
+| Mémoire vive | 4 Go de SDRAM LPDDR4X-4267 avec ECC |
+| Stockage | Au moins 32 Go de mémoire flash eMMC, dont 12 Go réservés au cache hors ligne |
+| Sortie vidéo | 1 × HDMI 2.0 (HDMI 0), jusqu'à 4K à 60 Hz |
+| Ethernet | Gigabit Ethernet (RJ45) |
+| Wi-Fi | Bibande 2,4 GHz et 5 GHz, IEEE 802.11 b/g/n/ac, avec antenne externe |
+| USB | 2 × USB 3 Type-A, pour le contenu USB, les écrans tactiles, les claviers et les souris |
+| Alimentation | USB-C, 5 V. Bloc d'alimentation Raspberry Pi USB-C 27 W inclus |
+| Refroidissement | Refroidissement actif avec ventilateur |
+| Boîtier | Tôle métallique, 170 × 94 × 28 mm |
+
+La carte IO du CM5 dispose de deux ports HDMI. Connectez votre écran au port HDMI 0. Le second port n'est pas utilisé par Kaptive OS.
+
+Pour une fiabilité optimale, privilégiez Ethernet plutôt que le Wi-Fi.
+
+### Disponibilité à long terme
+
+Raspberry Pi indique que le Compute Module 5, sa carte IO et le Development Kit resteront en production au moins jusqu'en janvier 2036. Vous pouvez ainsi remplacer ou agrandir votre parc de players avec un matériel identique pendant des années.
+
+### Garantie
+
+Chaque Kaptive Player bénéficie d'une garantie de 2 ans sur les défauts techniques. Si votre player ne fonctionne plus, [contactez-nous](mailto:info@kaptive.ch).
+
+{/*
+  TODO: confirm warranty terms (start date, repair or replacement, exclusions).
+*/}

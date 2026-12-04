@@ -350,6 +350,25 @@ export default defineConfig({
             },
           ],
         },
+        {
+          label: "Reference",
+          translations: {
+            fr: "Référence",
+            de: "Referenz",
+            it: "Riferimento",
+          },
+          items: [
+            {
+              label: "Technical specifications",
+              translations: {
+                fr: "Spécifications techniques",
+                de: "Technische Spezifikationen",
+                it: "Specifiche tecniche",
+              },
+              slug: "reference/technical-specifications",
+            },
+          ],
+        },
         // Onboarding is unpublished (pages are marked `draft: true`).
         // {
         //   label: "Onboarding",

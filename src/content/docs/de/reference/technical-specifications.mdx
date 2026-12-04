@@ -1,0 +1,113 @@
+---
+title: Technische Spezifikationen
+description: Hosting, Datensicherheit und Hardware-Spezifikationen von Kaptive Manager und Kaptive Player.
+---
+
+{/*
+  DRAFT: keep in sync with the English page (src/content/docs/reference/technical-specifications.mdx).
+*/}
+
+Diese Seite fasst die technischen Angaben zusammen, nach denen IT-, Sicherheits- und Beschaffungsteams bei der Prüfung von Kaptive üblicherweise fragen. Sie beschreibt, wo Ihre Daten gespeichert sind und wie sie im Kaptive Manager geschützt werden, sowie die Hardware- und Sicherheitsmerkmale, die der Kaptive Player bietet.
+
+Wenn Sie Informationen benötigen, die hier nicht aufgeführt sind, zum Beispiel für eine Datenschutz-Folgenabschätzung, [kontaktieren Sie uns](mailto:info@kaptive.ch).
+
+## Kaptive Manager
+
+Der Kaptive Manager ist die Webanwendung unter [https://kaptive.app](https://kaptive.app). Er speichert Ihr Konto, Ihre Workspaces, Projekte, Zeitpläne, Alarme und hochgeladenen Inhalte und verwaltet Ihre Players.
+
+### Hosting und Datenstandort
+
+- Kaptive wird von Infomaniak gehostet, einem unabhängigen Schweizer Hosting-Anbieter mit Sitz in Genf.
+- Alle Daten werden in der Schweiz gespeichert und verarbeitet. Dazu gehören Konten, Workspaces, Projekte, hochgeladene Medien und Player-Daten.
+- Der Kaptive Manager läuft als redundante Installation auf mehreren Servern. Sie ist so ausgelegt, dass ein anderer Server übernimmt, wenn einer ausfällt.
+- Die Datenbank wird repliziert, sodass Ihre Daten jederzeit auf mehr als einem Server vorhanden sind.
+
+### Zertifizierungen unseres Hosting-Anbieters
+
+Die folgenden Zertifizierungen besitzt Infomaniak, der Hosting-Anbieter von Kaptive. Es handelt sich nicht um Zertifizierungen von Kaptive selbst.
+
+- ISO 27001: Informationssicherheitsmanagement
+- ISO 9001: Qualitätsmanagement
+- ISO 14001: Umweltmanagement
+- ISO 50001: Energiemanagement
+
+Infomaniak veröffentlicht die Details und Zertifikate auf seiner [Zertifizierungsseite](https://www.infomaniak.com/de/zertifizierungen).
+
+### Backups
+
+- Die Backups werden bei Infomaniak Swiss Backup in der Schweiz gespeichert.
+- Laut Infomaniak speichert Swiss Backup jedes Backup auf mindestens drei Speichermedien in zwei getrennten Rechenzentren.
+
+### Datenschutz
+
+- Ihre Daten werden in der Schweiz gespeichert und unterstehen der Schweizer Gerichtsbarkeit.
+- Kaptive verkauft Ihre Daten nicht.
+- Auf Anfrage schließt Kaptive einen separaten Auftragsverarbeitungsvertrag (AVV) nach Schweizer Datenschutzrecht und, soweit anwendbar, nach der EU-DSGVO ab.
+- Die Liste der Unterauftragsverarbeiter und Verarbeitungsorte ist auf Anfrage erhältlich.
+- Wenn ein Sicherheitsvorfall Ihre Daten betrifft, informiert Kaptive Sie so schnell wie möglich, nach Möglichkeit innerhalb von 72 Stunden.
+
+Die vertraglichen Bedingungen sind in den [Lizenzbedingungen](https://kaptive.ch/licence) festgelegt. Wie wir personenbezogene Daten auf unserer Website verarbeiten, erfahren Sie in unserer [Datenschutzerklärung](https://kaptive.ch/page/privacy-policy).
+
+### Verschlüsselung
+
+- Alle Verbindungen zum Kaptive Manager verwenden HTTPS mit TLS 1.2 oder 1.3. Ältere Protokollversionen werden abgelehnt, und unverschlüsselte HTTP-Anfragen werden auf HTTPS umgeleitet.
+- HTTP Strict Transport Security (HSTS) zwingt Browser, immer eine verschlüsselte Verbindung zu verwenden.
+- Die gesamte Kommunikation zwischen dem Kaptive Manager und Ihren Players ist verschlüsselt.
+- Der Kaptive Player verschlüsselt seinen gesamten Datenträger. Siehe [Kaptive Player](#kaptive-player) weiter unten.
+
+### Zugriffskontrolle
+
+- Jedes Konto erfordert eine bestätigte E-Mail-Adresse. Sie können sich mit einem Passwort, einem Passkey, Google oder GitHub anmelden.
+- Projekte, Zeitpläne und Players gehören zu einem Workspace. Mitglieder eines Workspace haben keinen Zugriff auf andere Workspaces.
+- Jedes Mitglied hat pro Workspace eine Rolle: Editor, Manager oder Admin. Nur Admins können Alarme und Workspace-Mitglieder verwalten. Siehe [Rollen](/de/guides/general/roles/).
+- Jeder Workspace verfügt über ein Audit-Log, das alle Zugriffe und Änderungen protokolliert.
+- Kaptive-Administratoren haben in Echtzeit Zugriff auf Workspaces, um Supportanfragen zu bearbeiten. Kaptive-Administratoren sind Mitglieder des Kaptive-Teams und nicht die Admin-Rolle Ihres Workspace.
+
+## Kaptive Player
+
+Der Kaptive Player ist ein dediziertes Gerät mit Kaptive OS. Er basiert auf dem Raspberry Pi Compute Module 5 Development Kit und lässt sich an jeden Bildschirm, Beamer und jede LED-Wand mit HDMI-Eingang anschließen.
+
+### Auf einen Blick
+
+- Der Player speichert bis zu 12 GB Inhalte lokal und spielt sie weiter ab, wenn die Internetverbindung unterbrochen ist.
+- Ein HDMI-Ausgang verbindet den Player mit Ihrem Bildschirm.
+- Der gesamte Datenträger ist verschlüsselt, einschließlich zwischengespeicherter Inhalte und Konfiguration.
+- Updates für Kaptive OS werden über das Internet installiert, ohne Einsatz vor Ort. Jedes Update ist signiert, sodass der Player nur Software installiert, die von Kaptive veröffentlicht wurde.
+- Die gesamte Kommunikation zwischen dem Player und dem Kaptive Manager ist verschlüsselt.
+- Sie können den Bildschirm steuern und den Player-Status im Kaptive Manager prüfen.
+- Wenn Sie die Player-Übersicht im Kaptive Manager öffnen, erstellt der Player automatisch einen Screenshot dessen, was er gerade anzeigt. Während jemand einen Bildschirm per AirPlay oder Miracast auf den Player teilt, werden keine Screenshots erstellt.
+- Der Player läuft im Kioskmodus und zeigt ausschließlich Ihre Kaptive-Inhalte an. Dadurch eignet er sich für öffentliche Bereiche.
+- Jeder Player hat 2 Jahre Garantie auf technische Defekte.
+
+### Hardware
+
+| Komponente | Spezifikation |
+|---|---|
+| Basis-Hardware | Raspberry Pi Compute Module 5 Development Kit |
+| Prozessor | Broadcom BCM2712, Quad-Core 64-Bit Arm Cortex-A76 mit 2,4 GHz |
+| Videodekodierung | HEVC 4Kp60 |
+| Arbeitsspeicher | 4 GB LPDDR4X-4267 SDRAM mit ECC |
+| Speicher | Mindestens 32 GB eMMC-Flash, davon 12 GB für den Offline-Cache reserviert |
+| Bildausgang | 1 × HDMI 2.0 (HDMI 0), bis zu 4K bei 60 Hz |
+| Ethernet | Gigabit-Ethernet (RJ45) |
+| Wi-Fi | Dualband 2,4 GHz und 5 GHz, IEEE 802.11 b/g/n/ac, mit externer Antenne |
+| USB | 2 × USB 3 Typ A, für USB-Inhalte, Touchscreens, Tastaturen und Mäuse |
+| Stromversorgung | USB-C, 5 V. Raspberry Pi USB-C-Netzteil mit 27 W im Lieferumfang |
+| Kühlung | Aktive Kühlung mit Lüfter |
+| Gehäuse | Blech, 170 × 94 × 28 mm |
+
+Das CM5 IO Board hat zwei HDMI-Anschlüsse. Schließen Sie Ihren Bildschirm an HDMI 0 an. Der zweite Anschluss wird von Kaptive OS nicht verwendet.
+
+Verwenden Sie für die beste Zuverlässigkeit Ethernet statt Wi-Fi.
+
+### Langfristige Verfügbarkeit
+
+Laut Raspberry Pi bleiben das Compute Module 5, sein IO Board und das Development Kit mindestens bis Januar 2036 in Produktion. So können Sie Ihre Player-Flotte über Jahre mit identischer Hardware ersetzen oder erweitern.
+
+### Garantie
+
+Jeder Kaptive Player hat 2 Jahre Garantie auf technische Defekte. Wenn Ihr Player nicht mehr funktioniert, [kontaktieren Sie uns](mailto:info@kaptive.ch).
+
+{/*
+  TODO: confirm warranty terms (start date, repair or replacement, exclusions).
+*/}
